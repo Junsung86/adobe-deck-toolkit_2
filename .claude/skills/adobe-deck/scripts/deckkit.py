@@ -150,6 +150,9 @@ def check(deck: str, shots_dir: str | None = None) -> dict:
         for i in range(1, n + 1):
             pg.goto(f"{url}#{i}")
             pg.reload()
+            # The engine opens #1 at step 0 (normal presentation start), so force every
+            # slide - including slide 1 - to its final build state before checking.
+            pg.evaluate("document.querySelectorAll('.slide.active [data-step]').forEach(e => e.classList.add('on'))")
             pg.wait_for_timeout(1300)
             issues = pg.evaluate(_CHECK_JS, FOOTER_TOP) + pg.evaluate(_POP_JS)
             shot = None

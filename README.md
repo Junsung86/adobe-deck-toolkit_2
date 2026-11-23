@@ -76,7 +76,7 @@ Claude Desktop MCP 설정 (`claude_desktop_config.json`, 경로는 본인 클론
 | `check_deck` | 모든 슬라이드를 최종 상태로 열어 하단 침범 · 박스 넘침 · 팝업 넘침 검사, 스크린샷 |
 | `export_pdf` | 1280×720 PDF (페이지 선택 가능, 팝업 제외, 텍스트 선택 가능) |
 
-예시 요청: "starter로 새 덱 만들어서 out/aind.html로 빌드하고 검사까지 해줘", "out/aind.html 6–9장만 PDF로".
+예시 요청: "starter로 새 덱 만들어서 out/aind.html로 빌드하고 검사까지 해줘", "out/aind.html 6–9장만 PDF로", "웹페이지 캡처 3장으로 화면 상태 장표 만들어줘"(→ `web-states` · `icon` 부품).
 
 ## 업데이트 방법
 
