@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adobe deck starter</title>
+<style>
+@font-face{font-family:"Adobe Clean";font-weight:400;src:url(data:font/woff2;base64,__ACR__) format("woff2")}
+@font-face{font-family:"Adobe Clean";font-weight:700;src:url(data:font/woff2;base64,__ACB__) format("woff2")}
+@font-face{font-family:"NanumSquare";font-weight:400;src:url(data:font/woff2;base64,__NSR__) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1d1d1d;overflow:hidden}
+body{font-family:"Adobe Clean","NanumSquare",Arial,sans-serif;color:#000;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.viewport{position:fixed;inset:0}
+.stage{position:absolute;width:1280px;height:720px;transform-origin:0 0}
+.slide{position:absolute;inset:0;background:#fff;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transition:opacity .7s ease}
+.thread{position:absolute;left:0;top:0;width:13.44px;height:720px;background:#eb1000}
+h1{position:absolute;left:64px;top:30px;width:1152px;font-size:42.67px;font-weight:700;letter-spacing:-.67px;line-height:1.05}
+.sub{position:absolute;left:64px;top:92px;width:1152px;font-size:21.33px;color:#767676;line-height:1.35}
+.logo{position:absolute;left:64px;top:684.48px;width:63.36px;height:15.36px}
+.src{position:absolute;left:172.8px;top:683px;width:900px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.67px;color:#191919;line-height:1.35}
+.legal{position:absolute;right:28px;bottom:14px;font-size:8px;color:#191919}
+.pg{position:absolute;right:28px;bottom:30px;font-size:10.67px;color:#767676}
+.body{position:absolute;left:64px;top:150px;width:1152px;height:510px}
+.card{background:#fff;border:1px solid #f1f1f1;box-shadow:0 4px 14px rgba(0,0,0,.1);border-radius:11.52px}
+.panel{background:#f5f5f5;border-radius:11.52px}
+.tint{background:#fcf1f0;border:1px solid #fadad7;border-radius:11.52px}
+.key{background:#000;color:#fff;border-radius:11.52px}
+.t16{font-size:16px;line-height:1.5}
+.t13{font-size:13.33px;line-height:1.5}
+.t18{font-size:18.67px;line-height:1.4}
+.t21{font-size:21.33px;line-height:1.35}
+.b{font-weight:700}
+.mut{color:#767676}
+.ink{color:#1d1d1d}
+ul.dot{list-style:none}
+ul.dot li{position:relative;padding-left:16px;margin-top:8px}
+ul.kw{color:#fff}ul.kw li:before{background:#fff!important}ul.dot li:before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:#000}
+.tag{display:inline-block;font-size:13.33px;color:#767676;border:1px solid #949494;border-radius:999px;padding:1px 10px;line-height:1.5}
+.tagr{display:inline-block;font-size:13.33px;color:#000;background:#fff;border:1px solid #eb1000;border-radius:999px;padding:1px 10px;line-height:1.5}
+table{border-collapse:collapse;width:100%;text-align:left}
+th{font-size:13.33px;font-weight:700;color:#767676;border-bottom:1.33px solid #000;padding:8px 12px 8px 0;vertical-align:bottom}
+td{font-size:16px;line-height:1.45;color:#1d1d1d;border-bottom:.67px solid #a6a6a6;padding:10px 12px 10px 0;vertical-align:middle}
+td.c{white-space:nowrap}
+.dotyes{display:inline-block;width:12px;height:12px;border-radius:50%;background:#000;vertical-align:middle}
+.dotno{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid #949494;vertical-align:middle}
+/* title & closer */
+.red{background:#eb1000;color:#fff}
+.red .logo{filter:none}
+.tt{position:absolute;left:64px;top:220px;width:1100px;font-size:61.33px;font-weight:700;letter-spacing:-1px;line-height:1.1}
+.ts{position:absolute;left:64px;top:410px;width:1100px;font-size:24px;line-height:1.45}
+.td{position:absolute;left:64px;top:600px;font-size:16px}
+.popbtn{cursor:pointer;transition:background .2s}.popbtn:hover{background:#ebebeb}
+.more{display:inline-block;font-size:13.33px;color:#000;border:1px solid #000;border-radius:999px;padding:0 10px;line-height:1.6}
+.pop{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s linear .35s;z-index:5}
+.pop.open{opacity:1;visibility:visible;transition:opacity .35s}
+.popcard{position:absolute;left:64px;top:48px;width:1152px;height:624px;background:#fff;border-radius:11.52px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:28px 32px}
+.popx{width:36px;height:36px;border:0;border-radius:50%;background:#f5f5f5;font-size:22px;line-height:1;cursor:pointer;color:#000}
+.popx:hover{background:#e6e6e6}
+.popgo{border:1px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:8px 18px;font:inherit;font-size:16px;cursor:pointer}
+.popgo:hover{background:#fff;color:#000}
+.b2{opacity:0;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.b2.rise{transform:translateY(14px)}.b2.left{transform:translateX(-14px)}.b2.grow{transform:scale(.96)}
+.b2.on{opacity:1;transform:none}
+.sxh{transform:scaleX(0);transform-origin:left center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.sxh.on{transform:none}
+.hl{background:linear-gradient(#eb1000,#eb1000) no-repeat 0 100%/0 2px;padding-bottom:2px;transition:background-size .6s ease}
+.hl.on{background-size:100% 2px}
+.hl.dk{background-image:linear-gradient(#fadad7,#fadad7);background-position:0 88%;transition:background-size .6s ease}
+.hl.dk.on{background-size:100% 40%}
+@media (prefers-reduced-motion:reduce){.b2,.sxh,.hl{transition:none}}
+table.rt th{font-size:13.33px;padding:6px 10px 6px 0}
+table.rt td{font-size:13.33px;padding:7px 10px 7px 0;line-height:1.35}
+table.rt td:nth-child(3),table.rt td:nth-child(4){font-weight:700}
+.cap{position:relative;margin-top:6px;height:174px;border:1.5px dashed #949494;border-radius:9.6px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+.cap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left top}
+.cap img[src^="__"],.cap img[src=""]{display:none}
+.cap span{font-size:13.33px;color:#949494}
+.cap.has{border:1px solid #d9d9d9}
+.abx{position:absolute;background:#fff;border:1px solid #f1f1f1;box-shadow:0 4px 14px rgba(0,0,0,.1);border-radius:9.6px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6px 10px;font-size:14.67px;line-height:1.3}
+.abx b{font-weight:700;color:#000}.abx span{font-size:12px;color:#767676;margin-top:3px}
+.abx.g{background:#fff}
+.bar{position:relative;height:18px;background:#e6e6e6;border-radius:2px;width:210px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:#000;border-radius:2px}
+.bar em{position:absolute;left:8px;top:0;line-height:18px;font-size:12px;font-style:normal;color:#fff;font-weight:700}
+td.t13r{font-size:13.33px}
+.bar{width:150px!important}
+td.t13r:nth-child(4){border-left:0}
+.pill{display:inline-block;font-size:11px;font-weight:700;line-height:1.5;padding:0 7px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.pill.pa{background:#000;color:#fff}.pill.ph{background:#fff;color:#000;border:1px solid #949494}
+table.hd th{background:#000;color:#fff;font-size:16px;font-weight:700;padding:10px 12px;border-bottom:0;vertical-align:middle}
+table.hd th:first-child{border-radius:6px 0 0 6px}table.hd th:last-child{border-radius:0 6px 6px 0}
+table.hd td:first-child{padding-left:12px}
+table.hd .pill.pa{background:#fff;color:#000}table.hd .pill.ph{background:transparent;color:#fff;border-color:#bfbfbf}
+table.hd th,table.hd td{text-align:center}
+table.hd td{border-bottom:1.33px solid #a6a6a6}
+table.hd tbody tr:last-child td{border-bottom:2px solid #000}
+table.hd .bar{margin:0 auto}
+table.hd .pill{font-size:13.33px;padding:1px 9px;border-width:1.5px}
+ul.cr li{margin-top:13px}
+table.vt td{font-size:14.67px;padding:9px 12px;line-height:1.4;vertical-align:middle}
+table.vt td:first-child{font-weight:700}
+table.vt th,table.vt td{text-align:left}
+.pp{font-size:12px;font-weight:400;color:#767676;margin-left:6px;white-space:nowrap}
+table.ob td{font-size:13.33px;padding:3px 10px;line-height:1.25;white-space:nowrap}
+table.ob td.sy{font-size:17px;font-family:"NanumSquare",sans-serif}
+table.ob tr td:last-child{font-size:13.33px;text-align:left}
+table.ob td[rowspan]{border-bottom:1.33px solid #a6a6a6;vertical-align:middle}
+table.ob th{font-size:14.67px;padding:9px 10px}
+.nw{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#000;border-radius:999px;padding:0 7px;line-height:1.6;margin-left:4px;vertical-align:1px}
+.rd{display:inline-block;font-size:11px;color:#767676;border:1px solid #949494;border-radius:999px;padding:0 7px;line-height:1.5;margin-left:4px;vertical-align:1px}
+.cs{width:258px;height:132px;padding:16px 20px;border:1.5px dashed #949494;border-radius:11.52px}
+table.cn th{background:#000;color:#fff;font-size:13.33px;font-weight:700;padding:8px 8px;line-height:1.3;text-align:center;position:relative;border-bottom:0}
+table.cn th:first-child{border-radius:6px 0 0 6px}table.cn th:last-child{border-radius:0 6px 6px 0;text-align:left}
+table.cn td{position:relative;font-size:14.67px;text-align:center;padding:8px 8px;height:54px;border-bottom:1.33px solid #a6a6a6;vertical-align:middle}
+table.cn td.gd{text-align:left;font-size:13.33px;line-height:1.5;color:#1d1d1d}
+table.cn tr.tot td{border-bottom:2px solid #000;height:46px}
+.bd{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#eb1000;color:#fff;font-size:11px;font-style:normal;font-weight:700;line-height:18px;text-align:center;z-index:2}
+.rg2{position:absolute;inset:3px;border:2px solid #eb1000;border-radius:6px;pointer-events:none}
+.st{position:absolute;left:14px;right:14px;top:50%;height:2px;background:#eb1000}
+.nt{background:#fff;border:1px solid #f1f1f1;box-shadow:0 4px 14px rgba(0,0,0,.1);border-radius:9.6px;padding:6px 12px;margin-bottom:6px}
+.nt .t13{font-size:12.5px;line-height:1.4}
+.nh{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.bd2{width:18px;height:18px;border-radius:50%;background:#eb1000;color:#fff;font-size:11px;font-style:normal;font-weight:700;line-height:18px;text-align:center;flex:none}
+.ty{font-size:11px;font-weight:700;border-radius:999px;padding:0 7px;line-height:1.6}
+.ty.k{background:#000;color:#fff}.ty.r{background:#fff;color:#eb1000;border:1px solid #eb1000}.ty.g{background:#fff;color:#767676;border:1px solid #949494}
+table.cn .hl{padding-bottom:1px}
+table.hd tr.hlr td{background:#fcf1f0}
+table.hd.ph td{padding-top:7px;padding-bottom:7px}
+table.ob tr.add td:not([rowspan]){background:#fcf1f0}
+table.ob tr.add td:nth-last-child(5),table.ob tr.add td:nth-last-child(1){font-weight:700;color:#000}
+.addsw{display:inline-block;width:14px;height:14px;background:#fcf1f0;border:1px solid #fadad7;border-radius:3px;vertical-align:-2px}
+table.rq th{font-size:14.67px;padding:8px 12px}
+table.rq td{font-size:13.33px;line-height:1.4;padding:8px 12px;vertical-align:middle}
+table.rq td:nth-child(2){background:#fcf1f0}
+table.rq td,table.rq th{text-align:left}
+table.rq.tight td{padding:6px 12px}
+table.rq td:nth-child(3),table.rq th:nth-child(3){text-align:center}
+.st2{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;line-height:1.5;white-space:nowrap}
+.st2.y{background:#000;color:#fff}.st2.c{background:#fff;color:#eb1000;border:1.5px solid #eb1000}
+table.rx th{font-size:12px;padding:4px 6px;text-align:center}table.rx th:first-child{text-align:left;padding-left:6px}
+table.rx td{font-size:12px;line-height:1.2;padding:2px 6px;height:17px;text-align:center;white-space:nowrap;border-bottom:.67px solid #e1e1e1}
+table.rx td:first-child{text-align:left;width:220px}
+table.rx tr.sec td{font-weight:700;color:#000;text-align:left;padding-top:5px;border-bottom:1px solid #000}
+table.rx tr.lk td{background:#fcf1f0}
+.ro{display:inline-block;min-width:18px;font-size:11px;font-weight:700;line-height:16px;border-radius:999px;background:#000;color:#fff;text-align:center}
+.rc{font-size:12px;color:#1d1d1d}.ra{font-size:12px;color:#949494}
+.nq{display:inline-block;width:15px;height:15px;margin-left:6px;border-radius:50%;border:1.2px solid #eb1000;color:#eb1000;font-size:10px;font-weight:700;line-height:13px;text-align:center;vertical-align:1px}
+.nq.n0{margin:0 6px 0 0}
+.lkk{background:#fcf1f0;border:1px solid #fadad7;padding:0 6px;color:#000}
+.tabp{display:none}.tabp.on{display:block}
+.tabb{font:inherit;font-size:13.33px;border:1px solid #000;background:#fff;color:#000;border-radius:999px;padding:4px 14px;cursor:pointer}
+.tabb.on{background:#000;color:#fff}
+ul.rl li{font-size:12.5px;line-height:1.45;margin-top:4px}
+#nav{position:fixed;right:20px;bottom:20px;display:flex;align-items:center;gap:6px;padding:6px;background:rgba(0,0,0,.72);border-radius:999px;transition:opacity .4s;font-family:"Adobe Clean","NanumSquare",Arial,sans-serif;z-index:10}
+#nav.idle{opacity:0}
+#nav button{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#nav button:hover{background:rgba(255,255,255,.18)}
+#nav button:disabled{opacity:.3;cursor:default;background:transparent}
+#nav .cnt{min-width:56px;text-align:center;font-size:14px;color:#fff;font-variant-numeric:tabular-nums}
+#hint{position:fixed;right:20px;bottom:20px;font-size:13px;color:#fff;background:rgba(0,0,0,.72);border-radius:999px;padding:8px 16px;transition:opacity .6s;font-family:"Adobe Clean","NanumSquare",Arial,sans-serif}
+@media print{.b2{opacity:1!important;transform:none!important}.sxh{transform:none!important}.hl{background-size:100% 2px!important}.hl.dk{background-size:100% 40%!important}#nav{display:none}.pop{display:none}html,body{overflow:visible;height:auto;background:#fff}.viewport{position:static}.stage{position:static;transform:none!important;height:auto}.slide{position:relative;opacity:1;visibility:visible;page-break-after:always;width:1280px;height:720px}#hint{display:none}@page{size:1280px 720px;margin:0}}
+</style>
+</head>
+<body>
+<div class="viewport" id="viewport"><div class="stage" id="stage">
+
+<!-- ============ 01 Title (red) ============ -->
+<section class="slide red">
+  <div class="tt">제목을 문장체로 씁니다  |  부제</div>
+  <div class="ts">한 줄 설명. 발표 대상과 목적을 적습니다.</div>
+  <div class="td">발표자 이름  |  직함 · 2026. 00</div>
+  <img class="logo" src="data:image/png;base64,__LOGOW__" alt="Adobe">
+  <div class="legal" style="color:#fff">© 2026 Adobe. All Rights Reserved. Adobe Confidential.</div>
+</section>
+
+<!-- ============ 02 Content: flow + cards + key box (click-step build) ============ -->
+<section class="slide">
+  <div class="thread"></div>
+  <h1>핵심 개념  |  하위 개념</h1>
+  <div class="sub">슬라이드 부제. 이 장에서 말하려는 것을 한 문장으로.</div>
+  <div class="body">
+    <!-- step 1: flow (box → arrow → box) -->
+    <div class="t13 b mut b2 left" data-step="1" data-delay="0" style="position:absolute;left:0;top:0">흐름  |  단계</div>
+    <div style="position:absolute;left:0;top:28px;width:1152px;display:flex;align-items:center">
+      <div class="card b2 rise" data-step="1" data-delay="0" style="width:220px;height:60px;padding:0 22px;display:flex;align-items:center"><span class="t18 b">설계</span></div>
+      <svg class="b2 left" data-step="1" data-delay="200" width="40" height="20" viewBox="0 0 40 20"><line x1="6" y1="10" x2="28" y2="10" stroke="#000" stroke-width="2"/><path d="M26 4 L35 10 L26 16" fill="none" stroke="#000" stroke-width="2"/></svg>
+      <div class="card b2 rise" data-step="1" data-delay="400" style="width:220px;height:60px;padding:0 22px;display:flex;align-items:center"><span class="t18 b">개발</span></div>
+      <svg class="b2 left" data-step="1" data-delay="600" width="40" height="20" viewBox="0 0 40 20"><line x1="6" y1="10" x2="28" y2="10" stroke="#000" stroke-width="2"/><path d="M26 4 L35 10 L26 16" fill="none" stroke="#000" stroke-width="2"/></svg>
+      <div class="card b2 rise" data-step="1" data-delay="800" style="width:220px;height:60px;padding:0 22px;display:flex;align-items:center"><span class="t18 b">테스트</span></div>
+    </div>
+    <!-- step 2-3: card + tint card with bullets one by one -->
+    <div class="card b2 rise" data-step="2" style="position:absolute;left:0;top:116px;width:560px;height:180px;padding:18px 30px">
+      <div class="t13 b mut">01  카드 제목</div>
+      <div class="t21 b" style="margin-top:10px">카드 핵심 문장</div>
+      <div class="t16 ink" style="margin-top:8px">카드 본문. 꼭 필요한 내용만 둡니다.</div>
+    </div>
+    <div class="tint b2 rise" data-step="3" style="position:absolute;left:592px;top:116px;width:560px;height:180px;padding:18px 30px">
+      <div class="t13 b">02  강조 카드 (red-tint)</div>
+      <ul class="dot t16 ink" style="margin-top:4px">
+        <li class="b2 left" data-step="3" data-delay="300">항목 하나씩 나타납니다</li>
+        <li class="b2 left" data-step="3" data-delay="600">두 번째 항목</li>
+        <li class="b2 left" data-step="3" data-delay="900"><b class="hl dk" data-step="3" data-delay="1300">형광펜 강조</b>가 이어서 그어집니다</li>
+      </ul>
+    </div>
+    <!-- step 4: key message (black box) with underline highlight -->
+    <div class="key b2 grow" data-step="4" style="position:absolute;left:0;top:320px;width:1152px;height:110px;padding:0 32px;display:flex;flex-direction:column;justify-content:center">
+      <div class="t16" style="color:#bfbfbf">결론 앞 문장,</div>
+      <div class="t21">핵심 메시지 안의 <b class="hl" data-step="4" data-delay="700">강조 단어</b>에 레드 밑줄</div>
+    </div>
+  </div>
+  <img class="logo" src="data:image/png;base64,__LOGO__" alt="Adobe">
+  <div class="src">출처: 자료명 · 문서명</div>
+  <div class="pg">2</div>
+  <div class="legal">© 2026 Adobe. All Rights Reserved. Adobe Confidential.</div>
+</section>
+
+<!-- ============ 03 Table + popup button ============ -->
+<section class="slide">
+  <div class="thread"></div>
+  <h1>비교 표  |  판정 칩과 강조 행</h1>
+  <div class="sub">표는 한 번에 나타납니다. 상세 근거는 팝업으로 엽니다.</div>
+  <div class="body">
+    <div class="b2 rise" data-step="1">
+      <table class="hd">
+        <thead><tr><th style="width:220px">항목</th><th>A안</th><th>B안</th><th style="width:480px">차이 포인트</th></tr></thead>
+        <tbody>
+          <tr><td class="b">기존 항목 <span class="rd">기존</span></td><td>○</td><td>◎</td><td style="text-align:left">설명 한 줄</td></tr>
+          <tr class="hlr"><td class="b">추가 항목 <span class="nw">추가</span></td><td><span class="st2 y">가능</span></td><td><span class="st2 c">조건부</span></td><td style="text-align:left"><b>강조 행은 red-tint 배경</b></td></tr>
+          <tr><td class="b">세 번째 항목</td><td>△</td><td>○</td><td style="text-align:left">설명 한 줄</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel popbtn b2 rise" data-step="2" data-pop="pop-detail" style="position:absolute;left:0;top:300px;width:420px;height:96px;padding:18px 24px">
+      <div class="t13 b mut">상세 근거</div>
+      <div class="t18 b" style="margin-top:6px">RACI · 요청 답변 <span class="more">클릭</span></div>
+    </div>
+  </div>
+  <!-- popup with two tabs -->
+  <div class="pop" id="pop-detail">
+    <div class="popcard">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div><div class="t13 b mut">팝업 머리말</div><div class="t21 b" style="margin-top:4px">팝업 제목  |  탭 두 개</div></div>
+        <div style="display:flex;gap:10px;align-items:center"><button class="tabb on" type="button" data-t="1">① 전체 RACI</button><button class="tabb" type="button" data-t="2">② 요청 답변</button><button class="popx" type="button" aria-label="닫기">×</button></div>
+      </div>
+      <div class="tabp on" data-tab="1">
+        <table class="rx" style="position:absolute;left:32px;top:92px;width:520px">
+          <thead><tr><th>업무</th><th>고객</th><th>개발사</th><th>Adobe</th></tr></thead>
+          <tbody>
+            <tr class="sec"><td colspan="4">단계 이름</td></tr>
+            <tr><td>업무 A</td><td></td><td></td><td><span class="ro">O</span></td></tr>
+            <tr class="lk"><td>요청과 연결된 업무<span class="nq">1</span></td><td><span class="rc">C</span></td><td><span class="ro">O</span></td><td><span class="ra">A</span></td></tr>
+          </tbody>
+        </table>
+        <div class="t13 mut" style="position:absolute;left:32px;top:540px;width:1088px"><span class="ro">O</span> Owner  ·  <span class="rc">C</span> Contributor  ·  <span class="ra">A</span> Advisor   |   <span class="lkk">음영 행</span> 요청과 연결된 행</div>
+      </div>
+      <div class="tabp" data-tab="2">
+        <table class="hd rq tight" style="position:absolute;left:32px;top:92px;width:1088px">
+          <thead><tr><th style="width:150px">요청 자원</th><th style="width:240px">요청 권한</th><th style="width:80px">답변</th><th>조건 · 근거</th></tr></thead>
+          <tbody>
+            <tr><td class="b"><span class="nq n0">1</span>자원 이름</td><td>요청 내용</td><td><span class="st2 c">조건부</span></td><td>근거 문장 · <b>핵심 조건 굵게</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="src" style="position:absolute;left:32px;top:auto;bottom:8px;width:1080px">출처: 문서명</div>
+    </div>
+  </div>
+  <img class="logo" src="data:image/png;base64,__LOGO__" alt="Adobe">
+  <div class="src">출처: 자료명</div>
+  <div class="pg">3</div>
+  <div class="legal">© 2026 Adobe. All Rights Reserved. Adobe Confidential.</div>
+</section>
+
+<!-- ============ 04 Section divider (black) ============ -->
+<section class="slide" style="background:#000;color:#fff">
+  <div class="thread"></div>
+  <div class="t21" style="position:absolute;left:64px;top:250px;color:#bfbfbf">섹션 머리말</div>
+  <div style="position:absolute;left:64px;top:292px;width:1100px;font-size:54px;font-weight:700;letter-spacing:-1px;line-height:1.15">섹션 제목</div>
+  <img class="logo" src="data:image/png;base64,__LOGOW__" alt="Adobe">
+  <div class="pg" style="color:#bfbfbf">4</div>
+  <div class="legal" style="color:#fff">© 2026 Adobe. All Rights Reserved. Adobe Confidential.</div>
+</section>
+
+</div></div>
+<div id="nav">
+  <button id="prev" type="button" aria-label="이전 슬라이드" title="이전 (←)"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 3 L5 9 L11 15" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <span class="cnt" id="cnt">1 / 1</span>
+  <button id="next" type="button" aria-label="다음 슬라이드" title="다음 (→ · Space)"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7 3 L13 9 L7 15" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<script>
+(function(){
+  var stage=document.getElementById("stage"),viewport=document.getElementById("viewport");
+  function fit(){var w=viewport.clientWidth,h=viewport.clientHeight,s=Math.min(w/1280,h/720);if(!(s>0))return;
+    stage.style.transform="scale("+s+")";stage.style.left=Math.max(0,(w-1280*s)/2)+"px";stage.style.top=Math.max(0,(h-720*s)/2)+"px";}
+  addEventListener("resize",fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(viewport);fit();
+  var slides=[].slice.call(document.querySelectorAll(".slide")),cur=0;
+  var nav=document.getElementById("nav"),pb=document.getElementById("prev"),nb=document.getElementById("next"),cnt=document.getElementById("cnt");
+  function ui(){cnt.textContent=(cur+1)+" / "+slides.length;pb.disabled=cur===0&&step===0;nb.disabled=cur===slides.length-1&&step>=maxStep(slides[cur]);}
+  function closePops(){[].forEach.call(document.querySelectorAll(".pop.open"),function(p){p.classList.remove("open");});}
+  var step=0,timers=[];
+  function steps(sl){return [].slice.call(sl.querySelectorAll("[data-step]"));}
+  function maxStep(sl){var m=0;steps(sl).forEach(function(e){m=Math.max(m,+e.dataset.step);});return m;}
+  function setStep(n,anim){timers.forEach(clearTimeout);timers=[];var els=steps(slides[cur]);
+    els.forEach(function(el){var k=+el.dataset.step;if(k<n||(k===n&&!anim))el.classList.add("on");else el.classList.remove("on");});
+    if(anim)els.filter(function(el){return +el.dataset.step===n;}).forEach(function(el){timers.push(setTimeout(function(){el.classList.add("on");},+(el.dataset.delay||0)));});
+    step=n;}
+  function next(){closePops();if(step<maxStep(slides[cur]))setStep(step+1,true);else go(cur+1);}
+  function prev(){closePops();if(step>0)setStep(step-1,false);else go(cur-1,true);}
+  function go(n,toEnd){closePops();n=Math.max(0,Math.min(slides.length-1,n));if(n===cur&&slides[cur].classList.contains("active")&&!toEnd)return;slides[cur].classList.remove("active");cur=n;slides[cur].classList.add("active");setStep(toEnd?maxStep(slides[cur]):0,false);ui();try{history.replaceState(null,"","#"+(cur+1));}catch(e){}}
+  var start=parseInt((location.hash||"#1").slice(1),10)-1;slides[0].classList.add("active");if(start>0)go(start,true);else setStep(0,false);ui();
+  pb.addEventListener("click",function(e){e.stopPropagation();prev();ui();});nb.addEventListener("click",function(e){e.stopPropagation();next();ui();});
+  var idleT;function wake(){nav.classList.remove("idle");clearTimeout(idleT);idleT=setTimeout(function(){if(!nav.matches(":hover"))nav.classList.add("idle");},2500);}
+  addEventListener("mousemove",wake);addEventListener("touchstart",wake,{passive:true});wake();
+  [].forEach.call(document.querySelectorAll(".popbtn"),function(btn){btn.addEventListener("click",function(e){e.stopPropagation();document.getElementById(btn.dataset.pop).classList.add("open");});});
+  [].forEach.call(document.querySelectorAll(".pop"),function(p){p.addEventListener("click",function(e){e.stopPropagation();if(e.target===p||e.target.classList.contains("popx"))p.classList.remove("open");});});
+  [].forEach.call(document.querySelectorAll(".tabb"),function(t){t.addEventListener("click",function(e){e.stopPropagation();var c=t.closest(".popcard");[].forEach.call(c.querySelectorAll(".tabb"),function(x){x.classList.toggle("on",x===t);});[].forEach.call(c.querySelectorAll(".tabp"),function(x){x.classList.toggle("on",x.dataset.tab===t.dataset.t);});});});
+  [].forEach.call(document.querySelectorAll(".popgo"),function(b){b.addEventListener("click",function(e){e.stopPropagation();go((+b.dataset.go)-1);});});
+  addEventListener("click",function(){next();ui();});
+  addEventListener("keydown",function(e){var k=e.key;
+    if(document.querySelector(".pop.open")){if(k==="Escape"||k==="ArrowLeft"||k==="ArrowRight"||k===" "||k==="Enter"){e.preventDefault();closePops();}return;}
+    if(["ArrowRight","ArrowDown"," ","Enter","PageDown"].indexOf(k)>-1){e.preventDefault();next();ui();}
+    else if(["ArrowLeft","ArrowUp","PageUp","Backspace"].indexOf(k)>-1){e.preventDefault();prev();ui();}
+    else if(k==="Home"){go(0);setStep(0,false);ui();}else if(k==="End")go(slides.length-1,true);
+    else if(k==="f"||k==="F"){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();else if(document.exitFullscreen)document.exitFullscreen();}});
+})();
+</script>
+</body>
+</html>

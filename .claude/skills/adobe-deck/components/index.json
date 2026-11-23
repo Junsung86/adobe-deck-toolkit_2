@@ -1,0 +1,77 @@
+{
+ "slide-shell": {
+  "file": "slide-shell.html",
+  "desc": "콘텐츠 슬라이드 기본 틀 (레드 스레드 · 제목 · 부제 · 본문 영역 · 로고 · 출처 · 페이지 · 저작권)",
+  "notes": "본문 요소는 .body(left 64, top 150, 1152×510) 안에 position:absolute로 배치. 하단 55.68px에는 로고·푸터만."
+ },
+ "title-slide": {
+  "file": "title-slide.html",
+  "desc": "레드 표지 슬라이드",
+  "notes": "로고는 흰색(__LOGOW__). 레드 스레드 없음."
+ },
+ "divider": {
+  "file": "divider.html",
+  "desc": "검정 섹션 간지",
+  "notes": "로고 흰색. 큰 제목 54px."
+ },
+ "build-steps": {
+  "file": "build-steps.html",
+  "desc": "클릭 단계 빌드 애니메이션 규칙 (data-step / data-delay / b2 · rise · left · grow / sxh)",
+  "notes": "data-step=클릭 번호(1..), data-delay=같은 단계 안 지연(ms). 클래스 b2 + rise|left|grow. 가로선은 sxh. 슬라이드마다 step은 1부터. 이전 슬라이드로 돌아오면 최종 상태로 보인다."
+ },
+ "flow-arrow": {
+  "file": "flow-arrow.html",
+  "desc": "박스 → 화살표 → 박스 흐름 (왼쪽부터 순서대로 등장)",
+  "notes": "delay를 약 200ms씩 늘린다. 화살표는 인라인 SVG."
+ },
+ "cards": {
+  "file": "cards.html",
+  "desc": "카드 4종: card(흰 카드) · panel(회색) · tint(레드 틴트 강조, 한 화면 1곳) · key(검정 결론 박스)",
+  "notes": "왼쪽 가장자리 색 띠 금지. 크기는 style로 고정하고 check_deck의 box-overflow로 넘침 확인."
+ },
+ "highlight": {
+  "file": "highlight.html",
+  "desc": "문장 속 강조: hl(레드 밑줄) · hl dk(연한 형광펜). data-step으로 그어지는 효과",
+  "notes": "검정 박스 안에서는 hl, 흰 바탕에서는 hl dk 권장. 문장당 1–2곳만."
+ },
+ "table-hd": {
+  "file": "table-hd.html",
+  "desc": "검정 머리글 표 (가운데 정렬, 행 구분선, 강조 행 hlr, 태그 rd/nw)",
+  "notes": "강조 행은 tr.hlr(red-tint). 기존/추가 태그는 span.rd / span.nw. 설명 열은 style=\"text-align:left\"."
+ },
+ "verdict-chip": {
+  "file": "verdict-chip.html",
+  "desc": "판정 칩: st2 y(검정 · 가능) / st2 c(레드 아웃라인 · 조건부). 태그: tag · tagr · pill",
+  "notes": "표 답변 열에 사용."
+ },
+ "popup": {
+  "file": "popup.html",
+  "desc": "클릭하면 열리는 팝업 (popbtn → pop#id). 배경 클릭·× ·Esc로 닫힘",
+  "notes": "pop은 해당 section 안에 둔다. popcard는 1152×624. 출처는 popcard 하단 .src(bottom:8px). 넘침은 check_deck의 popup-overflow로 확인. PDF에는 팝업이 빠진다."
+ },
+ "popup-tabs": {
+  "file": "popup-tabs.html",
+  "desc": "팝업 안 탭 전환 (tabb 버튼 ↔ tabp 패널)",
+  "notes": "tabb의 data-t와 tabp의 data-tab 값을 맞춘다. 첫 탭에 on."
+ },
+ "raci-table": {
+  "file": "raci-table.html",
+  "desc": "RACI 표 (단계 행 sec, Owner 검정 칩 ro, Contributor rc, Advisor ra, 연결 행 lk + 번호 nq)",
+  "notes": "행이 많으면 3열로 나눠 position:absolute로 나란히 배치(열 폭 352px, 12px 글씨, 한 열 19줄 내외). 범례는 표 아래."
+ },
+ "request-answer-table": {
+  "file": "request-answer-table.html",
+  "desc": "요청 → 답변 표 (요청 열 red-tint, 답변 칩, 조건·근거 열, 번호 배지 nq n0)",
+  "notes": "table.hd.rq. 행 여백을 줄이려면 tight 클래스 추가. 번호는 raci-table의 nq와 맞춘다."
+ },
+ "annotated-score-table": {
+  "file": "annotated-score-table.html",
+  "desc": "원본 점수표 위에 번호 배지(bd) · 강조 링(rg2) · 취소선(st sxh) · 밑줄(hl)을 단계별로 얹는 검토용 표 + 오른쪽 메모 카드(nt)",
+  "notes": "배지·링·메모의 data-step 번호를 맞춘다. 메모 라벨 ty k(검정) · ty r(레드) · ty g(회색). 비판 톤은 완곡하게."
+ },
+ "image": {
+  "file": "image.html",
+  "desc": "이미지 넣기 (__IMG:상대경로__ → 빌드 시 data URL)",
+  "notes": "경로는 템플릿 파일 기준 상대경로. 캡처에는 테두리 박스(.cap) 사용 가능."
+ }
+}

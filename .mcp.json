@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "adobe-deck": {
+      "type": "stdio",
+      "command": ".venv/bin/python",
+      "args": ["mcp-server/server.py"]
+    }
+  }
+}
